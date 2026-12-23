@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анкета офлайн</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Анкета">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5d5a66,#a3a2b4);--line:light-dark(#e3e2ea,#2a2c3c);--soft:light-dark(#f4f4f8,#171a2a);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#e9ebff,#1c2150);--warn:light-dark(#a3360f,#ff9b72);--warnbg:light-dark(#fff0e8,#3a1c10);--ok:light-dark(#11663a,#6fd39b)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:10px;align-items:center}
+.top h1{font-size:17px;margin:0;flex:1;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.top button{min-height:44px;padding:6px 12px}
+.wrap{padding:14px 14px 120px;max-width:760px;margin:0 auto}
+.hero{background:var(--acc);color:#fff;border-radius:16px;padding:18px}
+.hero h2{margin:0 0 4px;font-size:24px}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:4px;margin:12px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.row>button{flex:1 1 140px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chips button{flex:none;min-height:40px;border-radius:20px;font-size:15px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--soft);font-size:17px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:14px 2px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary span,.it small{color:var(--mut);font-weight:400;font-size:14px;white-space:nowrap}
+.it{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-radius:10px;padding:10px 8px;min-height:48px;background:none;font-size:16px}
+.it.done small{color:var(--ok)}
+.it:active{background:var(--soft)}
+.note{font-size:14px;color:var(--mut);margin:8px 0}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px;font-size:15px;margin:12px 0}
+.draw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:4px -14px 4px;padding-left:14px;padding-right:14px}
+.draw figure{flex:none;margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.draw img{display:block;height:230px;width:auto;max-width:78vw;object-fit:contain}
+.draw figcaption{font-size:12px;color:#5d5a66}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.ql{font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--mut)}
+.tag.b{background:var(--accbg);color:var(--acc2)}.tag.c{background:var(--warnbg);color:var(--warn)}
+.hint{color:var(--mut);font-size:15px;margin-top:6px}
+.pre{margin-top:10px;display:grid;gap:6px}
+.pre div{background:var(--soft);border-left:3px solid var(--acc2);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px;overflow-wrap:anywhere}
+.pre em{font-style:normal;font-size:12px;color:var(--mut);display:block}
+.q.c .pre div{border-color:var(--warn)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.st button{min-height:48px;font-size:15px;padding:6px 8px}
+.st button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st button.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.st button.opt.on{background:var(--acc);border-color:var(--acc);color:#fff}
+textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:17px;min-height:52px;resize:vertical}
+.q.done .ql::before{content:"✓ ";color:var(--ok)}
+.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.bot button{flex:1}
+.bot span{font-size:14px;color:var(--mut);white-space:nowrap}
+#zoom{position:fixed;inset:0;z-index:20;background:#fff;display:none;overflow:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#zoom.on{display:block}
+#zoom img{display:block;width:100%;height:auto}
+#zoom.big img{width:220%;max-width:none}
+#zoom .zt{position:sticky;top:0;display:flex;gap:8px;padding:8px;background:#fff;color:#14110f}
+#zoom .zt button{flex:1;background:#fff;color:#14110f;border-color:#ccc}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p>Загрузка…</p></div></div>
+<div id="zoom"><div class="zt"><button id="zbig">Крупнее</button><button id="zclose">Закрыть</button></div><img id="zimg" alt="Чертёж"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fpack" accept=".json,.txt,application/json,text/plain" class="hide">
+<input type="file" id="fans" accept=".json,.txt,application/json,text/plain" class="hide">
+<script>
+{
+const VER='1.1';
+let SRC={};const PACKFMT='offline-form-pack/1',ANSFMT='offline-form-answers/1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=null,A={},M={},view={s:'home'},filt={bot:false,open:false,q:''},saveT=null,openG=new Set();
+
+// ---------- storage: IndexedDB + localStorage mirror of answers ----------
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('anketa',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function iget(k){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('kv').objectStore('kv').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)})}
+async function iset(k,v){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+async function saveNow(){clearTimeout(saveT);saveT=null;lsSet('anketa-answers',A);lsSet('anketa-meta',M);try{await iset('answers',A);await iset('meta',M)}catch(e){toast('Не удалось сохранить в память телефона. Сделайте копию ответов.')}}
+function saveSoon(){M.changes=(M.changes||0)+1;clearTimeout(saveT);saveT=setTimeout(saveNow,300)}
+addEventListener('pagehide',()=>{if(saveT)saveNow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+// ---------- answers ----------
+const qa=(c,q)=>A[c.id]?.[q.id];
+function done(c,q){const a=qa(c,q);return !!(a&&(a.s==='ok'||a.s==='unk'||a.s==='na'||a.o||(a.v||'').trim()))}
+function cstat(c){let n=0;for(const q of c.q)if(done(c,q))n++;return[n,c.q.length]}
+function setA(cid,qid,patch){A[cid]=A[cid]||{};const a={...(A[cid][qid]||{}),...patch,t:Date.now()};
+  if(!a.s&&!a.o&&!(a.v||'').trim())delete A[cid][qid];else A[cid][qid]=a;saveSoon()}
+
+function totals(){let n=0,t=0,b=0,bt=0;for(const c of P.cards)for(const q of c.q){t++;const d=done(c,q);if(d)n++;if(q.b){bt++;if(d)b++}}return{n,t,b,bt}}
+function since(ts){if(!ts)return'ещё не сохраняли';const m=Math.round((Date.now()-ts)/60000);return m<1?'только что':m<60?m+' мин назад':Math.round(m/60)+' ч назад'}
+
+// ---------- export / import ----------
+function exportObj(){
+  const out={format:ANSFMT,source:'offline-iphone',app:VER,pack_exported_at:P.exported_at,exported:new Date().toISOString(),cards:[]};
+  const ST={ok:'confirmed',ans:'answered',unk:'unknown',na:'not_applicable'};
+  for(const c of P.cards){const ans=[];for(const q of c.q){const a=qa(c,q);if(!a)continue;
+    ans.push({qid:q.id,question:q.q,status:ST[a.s]||'answered',value:a.v||'',option:a.o||null,answered_at:a.t?new Date(a.t).toISOString():null})}
+    if(ans.length)out.cards.push({id:c.id,title:c.t,group:c.g,answers:ans})}
+  return out;
+}
+async function shareAnswers(){
+  await saveNow();
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const name=`anketa-otvety-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+  const txt=JSON.stringify(exportObj());
+  const tries=[new File([txt],name,{type:'application/json'}),new File([txt],name.replace('.json','.txt'),{type:'text/plain'})];
+  for(const f of tries){
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f],title:'Ответы анкеты'});M.lastBackup=Date.now();M.changes=0;await saveNow();render();toast('Копия ответов отправлена');return}
+      catch(e){if(e.name==='AbortError'){toast('Отменено');return}}
+    }
+  }
+  try{const u=URL.createObjectURL(tries[0]);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();M.lastBackup=Date.now();M.changes=0;await saveNow();render();toast('Файл сохранён в «Загрузки»')}
+  catch(e){toast('Не получилось. Попробуйте ещё раз')}
+}
+function mergeAnswers(obj){
+  const rev={confirmed:'ok',answered:'ans',unknown:'unk',not_applicable:'na'};let n=0;
+  for(const c of obj.cards||[])for(const a of c.answers||[]){
+    const t=a.answered_at?Date.parse(a.answered_at):0;const ex=A[c.id]?.[a.qid];
+    if(ex&&(ex.t||0)>=t)continue;A[c.id]=A[c.id]||{};A[c.id][a.qid]={s:rev[a.status]||'ans',v:a.value||'',o:a.option||'',t};n++}
+  return n;
+}
+async function readFile(inp){const f=inp.files[0];inp.value='';if(!f)return null;return JSON.parse(await f.text())}
+$('fpack').addEventListener('change',async e=>{
+  try{const d=await readFile(e.target);if(!d)return;
+    if(d.format!==PACKFMT||!Array.isArray(d.cards))throw new Error('format');
+    const had=Object.keys(A).length;
+    await iset('pack',d);P=d;applyPack();
+    const n=mergeAnswers({cards:Object.entries(d.answers||{}).map(([id,qs])=>({id,answers:Object.entries(qs).map(([qid,a])=>({qid,status:{ok:'confirmed',ans:'answered',unk:'unknown',na:'not_applicable'}[a.s]||'answered',value:a.v||'',option:a.o||null,answered_at:a.t?new Date(a.t).toISOString():null}))}))});
+    await saveNow();view={s:'home'};render();toast(had?`Вопросы обновлены. Ваши ответы на месте, добавлено из облака: ${n}`:`Анкета загружена: ${d.cards.length} карточек`);
+  }catch(er){toast('Это не файл анкеты. Нужен файл …-paket.json')}
+});
+$('fans').addEventListener('change',async e=>{
+  try{const d=await readFile(e.target);if(!d)return;if(!Array.isArray(d.cards)||!d.cards.every(c=>Array.isArray(c.answers)))throw 0;const n=mergeAnswers(d);await saveNow();render();toast(`Восстановлено ответов: ${n}`)}
+  catch(er){toast('Это не файл с ответами')}
+});
+
+// ---------- views ----------
+function groups(){const g=[],m={};for(const c of P.cards){if(!m[c.g]){m[c.g]=[];g.push([c.g,m[c.g]])}m[c.g].push(c)}return g}
+function qVis(c,q){if(filt.bot&&!q.b)return false;if(filt.open&&done(c,q))return false;return true}
+function cardVis(c){if(filt.q){const s=filt.q.toLowerCase();if(!(c.t+' '+c.g).toLowerCase().includes(s)&&!c.q.some(q=>q.q.toLowerCase().includes(s)))return false}return c.q.some(q=>qVis(c,q))}
+function visCards(){return P.cards.filter(cardVis)}
+
+function setup(){
+  $('app').innerHTML=`<div class="wrap"><div class="hero"><h2>Анкета офлайн</h2><p>Загрузите файл с вопросами. Его прислали в чат, имя файла заканчивается на <b>paket.json</b>.</p></div>
+  <div class="row"><button class="pri" data-a="loadpack">Выбрать файл анкеты</button></div>
+  <p class="note">После загрузки анкета работает без интернета. Ответы хранятся только на этом телефоне, пока вы не отправите копию.</p>
+  <p class="note">Версия ${VER}</p></div>`;
+}
+function home(){
+  const T=totals();const unsaved=M.changes||0;
+  let h=`<div class="wrap"><div class="hero"><h2>${esc(P.title||'Анкета')}</h2>
+  <div class="bar"><i style="width:${T.t?100*T.n/T.t:0}%"></i></div>
+  <div>${T.n} из ${T.t} ответов · «${esc(P.labels?.b||'важно')}» ${T.b} из ${T.bt}</div></div>
+  <div class="row"><button class="pri" data-a="continue">${M.last?'Продолжить':'Начать'}</button><button data-a="share">Сохранить копию ответов</button></div>
+  ${unsaved>0?`<div class="warnbox">Изменений после последней копии: ${unsaved}. Копия: ${since(M.lastBackup)}. Раз в час нажимайте «Сохранить копию ответов» и сохраняйте файл в «Файлы».</div>`:`<p class="note">Последняя копия ответов: ${since(M.lastBackup)}.</p>`}
+  <input type="search" id="srch" placeholder="Поиск модели или вопроса" value="${esc(filt.q)}">
+  <div class="chips"><button data-a="fbot" class="${filt.bot?'on':''}">Только «${esc(P.labels?.b||'важно')}»</button><button data-a="fopen" class="${filt.open?'on':''}">Только без ответа</button></div>`;
+  for(const[g,cs]of groups()){const vis=cs.filter(cardVis);if(!vis.length)continue;let n=0,t=0;for(const c of cs){const[a,b]=cstat(c);n+=a;t+=b}
+    h+=`<details data-g="${esc(g)}" ${openG.has(g)||filt.q?'open':''}><summary>${esc(g)}<span>${n}/${t}</span></summary>`;
+    for(const c of vis){const[a,b]=cstat(c);h+=`<button class="it ${a===b?'done':''}" data-card="${esc(c.id)}"><span>${esc(c.t)}</span><small>${a}/${b}</small></button>`}
+    h+='</details>'}
+  h+=`<div class="row" style="margin-top:24px"><button data-a="loadans">Восстановить ответы из файла</button><button data-a="loadpack">Обновить файл анкеты</button></div>
+  <p class="note">Версия ${VER} · файл анкеты от ${esc((P.exported_at||'').slice(0,10))}</p></div>`;
+  $('app').innerHTML=h;
+}
+function imgHtml(c){
+  if(!c.id.startsWith('m-'))return'';const d=c.d;
+  if(!d||!d.imgs?.length)return'<p class="note">Чертежа на сайте нет.</p>';
+  return`<div class="draw">${d.imgs.map((x,k)=>`<figure data-z="${k}"><img src="${esc(x.data)}" alt="Чертёж"><figcaption>${x.photo?'Фото, чертежа нет':(x.kind==='draw'?'Чертёж · нажмите, чтобы увеличить':'Картинка из карточки')}</figcaption></figure>`).join('')}</div>`;
+}
+function card(){
+  const list=visCards();const c=P.cards.find(x=>x.id===view.id)||list[0];if(!c){view={s:'home'};return home()}
+  M.last=c.id;const i=list.indexOf(c);const[n,t]=cstat(c);
+  const opt=c.q.some(q=>q.p&&!q.c&&!done(c,q));
+  let h=`<div class="top"><button data-a="home" aria-label="К списку">☰</button><h1>${esc(c.t)}</h1></div><div class="wrap">
+  <p class="note">${esc(c.g)} · отвечено ${n} из ${t}</p>${imgHtml(c)}
+  ${opt?'<div class="row"><button data-a="allok">Все подставленные значения верны (кроме противоречий)</button></div>':''}`;
+  for(const q of c.q){if(!qVis(c,q))continue;const a=qa(c,q)||{};
+    h+=`<div class="q ${q.c?'c':''} ${done(c,q)?'done':''}" data-q="${esc(q.id)}"><div class="ql">${esc(q.q)}</div>
+    ${q.b||q.c?`<div class="tags">${q.b?`<span class="tag b">${esc(P.labels?.b||'важно')}</span>`:''}${q.c?'<span class="tag c">противоречие</span>':''}</div>`:''}
+    ${q.h?`<div class="hint">${esc(q.h)}</div>`:''}
+    ${q.p?`<div class="pre">${q.p.map(p=>`<div><em>${esc(SRC[p.s]||p.s)}</em>${esc(p.v)}</div>`).join('')}</div>`:''}
+    <div class="st">${(q.o||[]).map(o=>`<button class="opt ${a.o===o?'on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}${q.p?`<button class="ok ${a.s==='ok'?'on':''}" data-s="ok">Верно</button>`:''}<button data-s="unk" class="${a.s==='unk'?'on':''}">Не знаю</button><button data-s="na" class="${a.s==='na'?'on':''}">Не относится</button></div>
+    <textarea rows="${q.l?3:1}" placeholder="${q.p?'Поправка или дополнение':'Ваш ответ (можно надиктовать)'}">${esc(a.v||'')}</textarea></div>`}
+  h+=`</div><div class="bot"><button data-a="prev" ${i<=0?'disabled':''}>← Назад</button><span>${i+1} / ${list.length}</span><button class="pri" data-a="next" ${i>=list.length-1?'disabled':''}>Дальше →</button></div>`;
+  $('app').innerHTML=h;
+}
+function render(){if(!P)return setup();if(view.s==='card')card();else home()}
+function go(id){saveNow();view={s:'card',id};render();scrollTo(0,0)}
+
+document.addEventListener('click',async e=>{
+  const fg=e.target.closest('figure[data-z]');if(fg){const c=P.cards.find(x=>x.id===view.id);const im=c?.d?.imgs?.[+fg.dataset.z];if(im){$('zimg').src=im.data;$('zoom').className='on'}return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='zclose'){$('zoom').className='';return}
+  if(b.id==='zbig'){$('zoom').classList.toggle('big');b.textContent=$('zoom').classList.contains('big')?'Мельче':'Крупнее';return}
+  if(b.dataset.card)return go(b.dataset.card);
+  const act=b.dataset.a;
+  if(act==='loadpack')return $('fpack').click();
+  if(act==='loadans')return $('fans').click();
+  if(act==='share')return shareAnswers();
+  if(act==='home'){await saveNow();view={s:'home'};render();return}
+  if(act==='continue'){const l=visCards();const c=l.find(x=>x.id===M.last)||l.find(x=>cstat(x)[0]<cstat(x)[1])||l[0];if(c)go(c.id);return}
+  if(act==='fbot'||act==='fopen'){filt[act==='fbot'?'bot':'open']^=true;filt.bot=!!filt.bot;filt.open=!!filt.open;render();return}
+  if(act==='prev'||act==='next'){const l=visCards();const i=l.findIndex(x=>x.id===view.id);const n=l[i+(act==='next'?1:-1)];if(n)go(n.id);return}
+  if(act==='allok'){const c=P.cards.find(x=>x.id===view.id);for(const q of c.q)if(q.p&&!q.c&&!done(c,q))setA(c.id,q.id,{s:'ok'});render();toast('Отмечено как верно');return}
+  const qd=b.closest('.q');if(!qd)return;const qid=qd.dataset.q;const c=P.cards.find(x=>x.id===view.id);const a=A[c.id]?.[qid]||{};
+  if(b.dataset.o!==undefined){const no=a.o===b.dataset.o?'':b.dataset.o;setA(c.id,qid,{o:no,s:no||(a.v||'').trim()?'ans':''})}
+  else if(b.dataset.s){setA(c.id,qid,{s:a.s===b.dataset.s?'':b.dataset.s})}
+  const q=c.q.find(x=>x.id===qid);const na=A[c.id]?.[qid]||{};
+  qd.querySelectorAll('.st button').forEach(x=>x.classList.toggle('on',x.dataset.o!==undefined?na.o===x.dataset.o:na.s===x.dataset.s));
+  qd.classList.toggle('done',done(c,q));
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
+document.addEventListener('input',e=>{
+  if(e.target.id==='srch'){filt.q=e.target.value;const pos=e.target.selectionStart;render();const s=$('srch');s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}return}
+  const ta=e.target;if(ta.tagName!=='TEXTAREA')return;const qd=ta.closest('.q');const qid=qd.dataset.q;const c=P.cards.find(x=>x.id===view.id);const a=A[c.id]?.[qid]||{};
+  setA(c.id,qid,{v:ta.value,s:ta.value.trim()||a.o?'ans':(a.s==='ans'?'':a.s)});qd.classList.toggle('done',done(c,c.q.find(x=>x.id===qid)));
+});
+
+function applyPack(){SRC=P?.sources||{}}
+async function start(){
+  try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(e){}
+  try{P=await iget('pack')||null;const ia=await iget('answers');const im=await iget('meta');
+    const la=lsGet('anketa-answers');A=ia||la||{};M=im||lsGet('anketa-meta')||{};
+    if(la&&ia){mergeAnswers({cards:Object.entries(la).map(([id,qs])=>({id,answers:Object.entries(qs).map(([qid,x])=>({qid,status:{ok:'confirmed',ans:'answered',unk:'unknown',na:'not_applicable'}[x.s]||'answered',value:x.v||'',option:x.o||null,answered_at:x.t?new Date(x.t).toISOString():null}))}))})}
+  }catch(e){A=lsGet('anketa-answers')||{};M=lsGet('anketa-meta')||{}}
+  applyPack();render();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+start();
+}
+</script>
+</body>
+</html>
